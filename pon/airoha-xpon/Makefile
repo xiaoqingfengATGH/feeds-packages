@@ -6,11 +6,11 @@ include $(TOPDIR)/rules.mk
 include $(INCLUDE_DIR)/kernel.mk
 
 PKG_NAME:=airoha-xpon
-PKG_RELEASE:=69
+PKG_RELEASE:=72
 PKG_LICENSE:=GPL-2.0-only
 
-ifneq ($(filter y,$(CONFIG_LINUX_5_4)),)
-PATCH_DIR:=./patches-5.4
+ifneq ($(filter y,$(CONFIG_LINUX_5_4) $(CONFIG_LINUX_6_18) $(CONFIG_LINUX_7_3)),)
+PATCH_DIR:=./patches-$(KERNEL_PATCHVER)
 endif
 
 include $(INCLUDE_DIR)/package.mk
